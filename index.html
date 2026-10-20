@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wheeeeeel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1>Wheeeeeel</h1>
+  </header>
+
+  <main class="layout">
+    <section class="wheel-area">
+      <div class="wheel-wrap">
+        <div class="wheel-shadow"></div>
+        <canvas id="wheel" tabindex="0" role="application" aria-label="轉盤可以使用方向鍵選擇名字，Enter 修改，Delete 刪除"></canvas>
+        <div id="pointer" class="pointer"><span class="pointer-tip" tabindex="0" role="slider" aria-label="指標位置" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" title="拖曳或用方向鍵調整指標位置"></span></div>
+        <div id="sector-menu" class="sector-menu">
+          <button id="btn-edit" class="bubble primary ripple" title="修改" aria-label="修改">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          </button>
+          <button id="btn-delete" class="bubble ripple" title="刪除" aria-label="刪除">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </button>
+        </div>
+        <button id="btn-spin" class="fab ripple" title="按一下旋轉，長按持續轉動">SPIN!</button>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="card-head">
+        <h2>名單</h2>
+        <span id="count" class="count">0</span>
+      </div>
+      <textarea id="entries" aria-label="名單，每行輸入一個名稱" spellcheck="false" placeholder="每行輸入一個名稱"></textarea>
+      <div class="card-actions">
+        <button id="btn-shuffle" class="flat ripple">打亂</button>
+        <button id="btn-sort" class="flat ripple">排序</button>
+        <button id="btn-clear" class="flat ripple">清空</button>
+        <button id="btn-reset" class="flat ripple">範例</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="dialog-scrim" class="scrim" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="winner">
+      <div class="dialog-head" id="dialog-title">選中的是...</div>
+      <div class="dialog-body"><span id="winner"></span></div>
+      <div class="dialog-actions">
+        <button id="btn-close" class="flat ripple">關閉</button>
+        <button id="btn-remove" class="flat accent ripple">移除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="edit-scrim" class="scrim" hidden>
+    <form id="edit-form" class="dialog" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <div class="dialog-head" id="edit-title">修改名稱...</div>
+      <div class="dialog-body field"><input id="edit-input" type="text" maxlength="100" autocomplete="off" spellcheck="false"></div>
+      <div class="dialog-actions">
+        <button type="button" id="btn-edit-cancel" class="flat ripple">取消</button>
+        <button type="submit" class="flat accent ripple">儲存</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <div id="snackbar" class="snackbar"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
